@@ -7,12 +7,13 @@
 create table preco as
 with semanal as (
     select uf || '-' || municipio as cidade, cnpj, produto, semana, min(preco) as preco,
-        arg_max(bandeira = 'BRANCA', dia) as branca
+        arg_max(bandeira = 'BRANCA', dia) as branca,
+        arg_max(regiao, dia) as regiao
     from coleta
     group by all
 )
 select
-    cidade, cnpj, produto, semana, preco::double as preco, branca,
+    cidade, cnpj, produto, semana, preco::double as preco, branca, regiao,
     avg(preco) over (partition by cidade, produto, semana) as media_cidade,
     median(preco) over (partition by cidade, produto, semana)::double as mediana_cidade,
     count(*) over (partition by cidade, produto, semana) as postos,

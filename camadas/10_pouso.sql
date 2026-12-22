@@ -14,6 +14,8 @@ select
     (date_trunc('week', strptime(coleta, '%d/%m/%Y') + interval 1 day) - interval 1 day)::date as semana,
     replace(preco, ',', '.')::decimal(9, 3) as preco,
     unidade,
-    bandeira
+    bandeira,
+    -- os três primeiros números do CEP separam regiões dentro de uma cidade grande
+    left(regexp_replace(cep, '[^0-9]', '', 'g'), 3) as regiao
 from cru
 where produto <> '';

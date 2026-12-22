@@ -17,12 +17,12 @@ class Fonte:
     def __init__(self, pasta):
         self.pasta, self.linhas = pasta, []
 
-    def preco(self, posto, dia, preco, produto="DIESEL S10", cidade="CIDADE A", uf="SP", bandeira="IPIRANGA", unidade="R$ / litro"):
+    def preco(self, posto, dia, preco, produto="DIESEL S10", cidade="CIDADE A", uf="SP", bandeira="IPIRANGA", unidade="R$ / litro", cep="01000-000"):
         self.linhas.append(
             {
                 "uf": uf, "municipio": cidade, "cnpj": f" {posto:02}.000.000/0001-00", "produto": produto,
                 "coleta": f"{dia:%d/%m/%Y}", "preco": f"{preco:.2f}".replace(".", ","), "unidade": unidade,
-                "bandeira": bandeira,
+                "bandeira": bandeira, "cep": cep,
             }
         )  # fmt: skip
         return self

@@ -30,10 +30,11 @@ VERSOES = RAIZ / "dados" / "versoes.csv"
 PAGINA = "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis"
 INICIO = "2022-07"
 PRODUTOS = {"DIESEL S10", "GASOLINA", "ETANOL"}
-# razão social, rua, bairro e CEP não entram: a análise não precisa deles
+# razão social, rua e bairro não entram: a análise não precisa deles
 COLUNAS = {
     "Estado - Sigla": "uf", "Municipio": "municipio", "CNPJ da Revenda": "cnpj", "Produto": "produto",
     "Data da Coleta": "coleta", "Valor de Venda": "preco", "Unidade de Medida": "unidade", "Bandeira": "bandeira",
+    "Cep": "cep",
 }  # fmt: skip
 CAMPOS_VERSAO = ["periodo", "arquivo", "bytes", "sha256"]
 
