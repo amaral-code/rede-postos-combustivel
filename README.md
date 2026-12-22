@@ -4,6 +4,9 @@
 
 # Que postos uma frota deve credenciar?
 
+> **Resposta curta:** credencie os 25% com menor preço médio nas últimas 13 semanas. Isso economiza **20
+> centavos por litro de diesel**, ou 18,6 contra o posto do meio. Refazer a lista uma vez por ano basta.
+
 Empresa com caminhões ou carros costuma ter uma lista de postos onde o motorista pode
 abastecer. Este projeto usa 2,5 milhões de preços da ANP (17.408 postos em 464 cidades, de
 julho de 2022 a novembro de 2026) para responder **como escolher essa lista, de quanto em
@@ -20,7 +23,7 @@ quanto tempo refazê-la e até que desvio ela compensa**.
 3. **Engenharia:** download da ANP com registro de versão, parquet e DuckDB, com cinco
    checagens que param a carga, dez consultas em SQL e regras testadas só em semanas
    posteriores à escolha.
-4. **Prova:** 59 testes, com preços escritos à mão, erros plantados e contas refeitas em
+4. **Prova:** 61 testes, com preços escritos à mão, erros plantados e contas refeitas em
    pandas. Das 169.646 médias por cidade que a ANP publica desde 2024, 99,9% são iguais às
    daqui em até um centavo.
 5. **O que deu errado:** as respostas mudavam um pouco a cada execução. A soma em ponto
@@ -71,6 +74,8 @@ cidades em que a lista mostrava mais desconto, a economia seguinte foi de 32 cen
 | Caminhão: 300 litros, 2,5 km por litro | R$ 60 | 23 km |
 | Carro: 40 litros, 10 km por litro | R$ 6 | 10 km |
 
+- **Não é preciso atravessar a cidade.** Escolhendo só entre postos com o mesmo começo de CEP, a economia no
+  diesel vai de 22,2 para 20,3 centavos. Isso vale para as 11 cidades grandes em que dá para comparar.
 - **São premissas de consumo, não medidas.** O tempo do motorista não está na conta e
   encurta o desvio que compensa.
 - **Rede menor economiza mais e atende pior.** Com 10% dos postos, são 24 centavos; com
@@ -128,7 +133,7 @@ python -m venv .venv
 python extrair/anp.py                       # baixa 140 MB da ANP (~30 s)
 python extrair/oficial.py                   # médias da ANP, para conferir
 python banco.py                             # monta e confere
-pytest -q                                   # 59 testes
+pytest -q                                   # 61 testes
 python responder.py                         # regera RESPOSTAS.md
 python figuras.py                           # regera os gráficos
 ```
@@ -138,6 +143,9 @@ cada quinze cidades. É o que o CI faz.
 
 A ANP pode regravar os arquivos. A versão usada aqui está em
 [dados/versoes.csv](dados/versoes.csv).
+
+Uma vez por mês, o [GitHub Actions](.github/workflows/fonte.yml) baixa a série completa e roda
+as checagens, para avisar se a fonte mudar de formato.
 
 ## Estrutura
 

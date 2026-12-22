@@ -67,10 +67,23 @@ igual, use o critério da localização.
 De cada 100 postos baratos no diesel, 65 também são baratos na gasolina. Entre etanol e gasolina,
 são 75. Frota mista ganha com duas listas.
 
+## 7. O posto barato não está sempre do outro lado da cidade
+
+| Centavos por litro | Cidades | Na cidade toda | Na mesma região de CEP | Intervalo de 95% |
+|---|---|---|---|---|
+| Diesel S10 | 11 | 22,2 | 20,3 | 15,4 a 25,4 |
+| Etanol | 21 | 13,9 | 11,8 | 8,7 a 15,2 |
+| Gasolina | 25 | 14,2 | 12,8 | 9,6 a 16,0 |
+
+Escolher só entre vizinhos perde de 1 a 2 centavos. A maior parte da diferença de preço está dentro da
+mesma região, e não entre bairros caros e baratos.
+
+**Implicação:** a frota pode montar uma lista por região e evitar o desvio.
+
 ## O que este estudo não diz
 
-- **Não mede distância.** Numa cidade grande, o posto barato pode estar longe. O desvio que empata,
-  23 km de ida e volta para o caminhão, serve para conferir caso a caso.
+- **Não mede distância exata.** O CEP separa regiões, não ruas. O desvio que empata, 23 km de ida e volta para
+  o caminhão, serve para conferir caso a caso.
 - **Não mede qualidade.** Preço muito baixo pode ter motivo ruim. Antes de credenciar, consulte as
   autuações do posto na ANP.
 - **Não é preço de frota.** São preços de bomba. O desconto negociado não é público.

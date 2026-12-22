@@ -26,6 +26,8 @@ redo it and how long a detour it is worth**.
   list rebuilt with shock prices won for two weeks, then settled near R$ 0.07.
 - **The city matters more than the rule.** In the quarter of cities where the list showed the
   largest discount, it went on to save R$ 0.32. In the last quarter, R$ 0.09.
+- **No need to cross town.** Choosing only among stations with the same three-digit postal code, the diesel
+  saving goes from R$ 0.222 to R$ 0.203, in the 11 large cities where this can be compared.
 - **Break-even detour, fuel only:** 23 km round trip for a truck taking 300 liters, 10 km for a
   car taking 40. Consumption figures are assumptions, and driver time is not included.
 
@@ -38,7 +40,7 @@ stations in different ways. Sums are now exact decimals, and a test compares one
 
 DuckDB reads the regulator's files. Five checks stop the load if the data is wrong. Every four
 weeks a rule picks stations using only past prices, and the saving is measured only in later
-weeks. Rules were compared on 2023-2024 and confirmed on 2025-2026. There are 59 tests. Of the
+weeks. Rules were compared on 2023-2024 and confirmed on 2025-2026. There are 61 tests. Of the
 169,646 weekly city averages the regulator has published since 2024, 99.9% match within one cent.
 
 ```bash

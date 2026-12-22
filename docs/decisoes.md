@@ -72,3 +72,11 @@ com eles, a economia no diesel cai de 20,1 para 18,6 centavos.
 ## 11. Sem nome de posto
 
 Preço alto não é irregularidade. O projeto mostra cidades e regras, e não aponta ninguém.
+
+## 12. Região pelo começo do CEP
+
+A pesquisa não traz coordenadas. Os três primeiros números do CEP separam regiões dentro das cidades
+grandes, sem depender de serviço externo de mapas.
+
+**Custo:** a região tem menos postos, então essa conta aceita 5 postos por semana e 8 candidatos, em vez
+de 8 e 12. A comparação com a cidade toda usa os mesmos mínimos e as mesmas cidades.
