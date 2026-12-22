@@ -20,7 +20,7 @@ quanto tempo refazê-la e até que desvio ela compensa**.
 3. **Engenharia:** download da ANP com registro de versão, parquet e DuckDB, com cinco
    checagens que param a carga, dez consultas em SQL e regras testadas só em semanas
    posteriores à escolha.
-4. **Prova:** 55 testes, com preços escritos à mão, erros plantados e contas refeitas em
+4. **Prova:** 56 testes, com preços escritos à mão, erros plantados e contas refeitas em
    pandas. Das 169.646 médias por cidade que a ANP publica desde 2024, 99,9% são iguais às
    daqui em até um centavo.
 5. **O que deu errado:** as respostas mudavam um pouco a cada execução. A soma em ponto
@@ -75,6 +75,8 @@ cidades em que a lista mostrava mais desconto, a economia seguinte foi de 32 cen
   encurta o desvio que compensa.
 - **Rede menor economiza mais e atende pior.** Com 10% dos postos, são 24 centavos; com
   metade deles, 13,5.
+- **Os postos muito caros ajudam a conta.** Eles puxam a média da cidade para cima. Contra o posto
+  do meio, e não contra a média, a economia no diesel é de 18,6 centavos.
 - **É preço de bomba.** Uma frota grande negocia, e o desconto dela não aparece aqui.
 
 ## Arquitetura
@@ -126,7 +128,7 @@ python -m venv .venv
 python extrair/anp.py                       # baixa 140 MB da ANP (~30 s)
 python extrair/oficial.py                   # médias da ANP, para conferir
 python banco.py                             # monta e confere
-pytest -q                                   # 55 testes
+pytest -q                                   # 56 testes
 python responder.py                         # regera RESPOSTAS.md
 python figuras.py                           # regera os gráficos
 ```

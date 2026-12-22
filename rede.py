@@ -41,7 +41,8 @@ def resultado(con, filtro: str, horizonte=HORIZONTE, minimo=MINIMO, inicio=1) ->
             from candidato
         )
         select o.data, year(o.data) as ano, o.cidade, o.produto, -avg(p.diferenca) as economia,
-            -avg(o.media) as prometido_media, -avg(o.ultimo) as prometido_ultimo, avg(p.media_cidade) as preco
+            -avg(o.media) as prometido_media, -avg(o.ultimo) as prometido_ultimo, avg(p.media_cidade) as preco,
+            avg(p.mediana_cidade - p.preco) as contra_mediana
         from ordem o join preco p using (cidade, produto, cnpj)
         where ({filtro}) and p.postos >= {minimo}
             and p.semana between o.data + {7 * inicio} and o.data + {7 * horizonte}
@@ -216,6 +217,12 @@ def por_trimestre(con, produto="DIESEL S10") -> pd.DataFrame:
         from semanal group by 1 order by 1""").df()
 
 
+def d_base(con) -> pd.DataFrame:
+    """A regra do texto no diesel S10, no período de prova."""
+    df = resultado(con, FILTROS[MEDIA])
+    return df[(df["ano"] > 2024) & (df["produto"] == "DIESEL S10")]
+
+
 def sensibilidade(con) -> pd.DataFrame:
     """A mesma regra com outras escolhas minhas. Diesel S10, 2025 e 2026."""
     casos = {
@@ -235,4 +242,6 @@ def sensibilidade(con) -> pd.DataFrame:
     df = resultado(con, FILTROS[MEDIA] + " and vezes >= 3")
     d = df[(df["ano"] > 2024) & (df["produto"] == "DIESEL S10")]
     linhas.append(("só postos vistos 3 vezes ou mais", centavos(por_cidade(d).mean()), faixa(por_cidade(d)), d["cidade"].nunique()))  # fmt: skip
+    v = por_cidade(d_base(con), "contra_mediana")
+    linhas.append(("economia contra o posto do meio, e não contra a média", centavos(v.mean()), faixa(v), len(v)))
     return pd.DataFrame(linhas, columns=["escolha", "centavos por litro", "intervalo de 95%", "cidades"])

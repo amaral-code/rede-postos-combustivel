@@ -74,6 +74,15 @@ def test_teto_olha_todos_os_postos_e_nao_so_os_candidatos(fonte):
     assert rede.teto(con)["economia"][0] == pytest.approx(esperado)
 
 
+def test_posto_muito_caro_muda_a_media_e_nao_a_mediana(fonte):
+    caro = NORMAL | {12: 9.00}
+    con = fonte.semana(0, NORMAL).semana(1, caro).montar()
+    rede.escolher(con)
+    df = economia(con)
+    assert df["economia"][0] == pytest.approx(0.045 + (9.00 - 6.12) / 12)
+    assert df["contra_mediana"][0] == pytest.approx(0.045)
+
+
 def test_bandeira_branca(fonte):
     for s in (0, 1):
         fonte.semana(s, {p: v for p, v in NORMAL.items() if p > 1}).semana(s, {1: NORMAL[1]}, bandeira="BRANCA")

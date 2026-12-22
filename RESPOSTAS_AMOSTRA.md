@@ -354,3 +354,4 @@ Pergunta: o resultado depende das escolhas do estudo? Diesel S10, 2025 e 2026. M
 | cidades com 5 postos ou mais na semana | 18,5 | 14,5 a 23,1 | 27 |
 | cidades com 15 postos ou mais na semana | 14,8 | 3,0 a 26,2 | 3 |
 | só postos vistos 3 vezes ou mais | 19,9 | 13,5 a 26,6 | 11 |
+| economia contra o posto do meio, e não contra a média | 18,0 | 12,0 a 24,0 | 12 |

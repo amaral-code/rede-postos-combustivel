@@ -14,6 +14,7 @@ with semanal as (
 select
     cidade, cnpj, produto, semana, preco::double as preco, branca,
     avg(preco) over (partition by cidade, produto, semana) as media_cidade,
+    median(preco) over (partition by cidade, produto, semana)::double as mediana_cidade,
     count(*) over (partition by cidade, produto, semana) as postos,
     (preco - avg(preco) over (partition by cidade, produto, semana))::decimal(9, 6) as diferenca,
     percent_rank() over (partition by cidade, produto, semana order by preco) as posicao

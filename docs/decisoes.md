@@ -53,7 +53,7 @@ para um teto. Agora ele olha todos, e um teste garante isso.
 ## 8. Soma em decimal
 
 A média em ponto flutuante depende da ordem da soma, e a ordem muda em paralelo. A diferença
-estava na décima sexta casa, mas bastava para trocar um posto empatado no limite dos 25%. O
+fica nas últimas casas decimais, mas bastava para trocar um posto empatado no limite dos 25%. O
 teste das respostas da amostra acusou.
 
 ## 9. O menor preço da semana
@@ -63,9 +63,11 @@ escolha não muda nada.
 
 ## 10. Preços distantes ficam
 
-6.623 preços estão a mais de 25% da média da cidade. Os que olhei se repetem por semanas no mesmo
-posto, então são preços altos de verdade, e não erro de digitação. Apagá-los esconderia justamente
-a diferença que a lista evita.
+6.623 preços estão a mais de 25% da média da cidade, quase todos para cima. Desses, 95% são de
+postos que aparecem assim quatro vezes ou mais: são preços altos de verdade, e não erro de digitação.
+
+**Custo:** eles puxam a média para cima e aumentam a economia. Contra a mediana, que não se mexe
+com eles, a economia no diesel cai de 20,1 para 18,6 centavos.
 
 ## 11. Sem nome de posto
 
