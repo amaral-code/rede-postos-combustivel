@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.sql linguist-detectable=true
+*.parquet binary
+*.png binary
