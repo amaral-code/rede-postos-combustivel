@@ -117,6 +117,45 @@ def diferencas(con) -> pd.DataFrame:
     return pd.DataFrame(linhas, columns=["combustível", "média das 13 semanas", "centavos a mais", "intervalo de 95%"])
 
 
+def mesma_regiao(con, minimo=5, candidatos=8) -> pd.DataFrame:
+    """A lista ainda economiza sem atravessar a cidade? Escolhe e mede só entre postos da mesma região de CEP.
+
+    Região é a dos três primeiros números do CEP. Só entram cidades com duas ou mais regiões avaliadas.
+    A conta na cidade toda usa os mesmos mínimos, menores que os do resto do estudo, para comparar igual com igual.
+    """
+
+    def economia(grupo: str) -> pd.DataFrame:
+        return con.execute(f"""
+            with base as (
+                select {grupo} as grupo, cidade, produto, cnpj, semana, count(*) over w as postos,
+                    (preco::decimal(9, 3) - avg(preco::decimal(9, 3)) over w)::decimal(9, 6) as diferenca
+                from preco window w as (partition by {grupo}, produto, semana)
+            ), historico as (
+                select data, grupo, cidade, produto, cnpj, round(avg(diferenca), 6) as media
+                from (select distinct data from candidato where data >= date '2025-01-01')
+                join base on semana between data - {7 * (JANELA - 1)} and data
+                where postos >= {minimo} group by all
+            ), ordem as (
+                select *, percent_rank() over (partition by data, grupo, produto order by media) as p from historico
+                qualify count(*) over (partition by data, grupo, produto) >= {candidatos}
+            ), escolha as (
+                select o.data, grupo, o.cidade, produto, -avg(b.diferenca) as economia
+                from ordem o join base b using (grupo, produto, cnpj)
+                where p <= {FATIA} and postos >= {minimo} and semana between o.data + 7 and o.data + {7 * HORIZONTE}
+                group by all
+            )
+            select produto, cidade, grupo, avg(economia) as economia from escolha group by all order by all""").df()
+
+    regioes = economia("cidade || regiao").groupby(["produto", "cidade"])["economia"].agg(["mean", "size"])
+    regioes = regioes[regioes["size"] >= 2]
+    junto = regioes.join(economia("cidade").set_index(["produto", "cidade"])["economia"], how="inner")
+    linhas = [
+        (produto, len(d), int(d["size"].sum()), centavos(d["economia"].mean()), centavos(d["mean"].mean()), faixa(d["mean"].droplevel(0)))
+        for produto, d in junto.groupby("produto")
+    ]
+    return pd.DataFrame(linhas, columns=["combustível", "cidades", "regiões", "na cidade toda", "na mesma região", "intervalo de 95%"])
+
+
 def promessa(con) -> pd.DataFrame:
     """O desconto que a lista mostrava no dia e o que chegou nas 13 semanas seguintes."""
     linhas = []

@@ -112,3 +112,19 @@ def test_desvio_que_empata():
     """R$ 60 de economia, diesel a R$ 6 e 2,5 km por litro: cada km custa R$ 2,40 e o empate é em 25 km."""
     produto, litros, consumo = rede.VEICULOS["caminhão"]
     assert (produto, 0.20 * litros / (6 / consumo)) == ("DIESEL S10", pytest.approx(25))
+
+
+def test_bairro_caro_nao_vira_economia_na_mesma_regiao(fonte):
+    """Todo posto cobra 6,00 numa região e 7,00 na outra: atravessar a cidade economiza, ficar na região não."""
+    for s in range(105, 122):
+        fonte.semana(s, {p: 6 for p in range(1, 9)}, cep="01000-000").semana(s, {p: 7 for p in range(11, 19)}, cep="02000-000")
+    con = fonte.montar()
+    rede.escolher(con)
+    r = rede.mesma_regiao(con).iloc[0]
+    assert (r["cidades"], r["regiões"]) == (1, 2)
+    assert (r["na cidade toda"], r["na mesma região"]) == (50.0, 0.0)
+
+
+def test_mesma_regiao_ainda_economiza(completa):
+    r = rede.mesma_regiao(completa)
+    assert (r["na mesma região"] > 0.8 * r["na cidade toda"]).all()
