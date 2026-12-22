@@ -103,6 +103,11 @@ def test_intervalo_contem_a_media_e_nao_muda_entre_execucoes():
     assert rede.intervalo(v.sample(frac=1, random_state=1)) == (a, b)
 
 
+@pytest.mark.parametrize("ruido", [-1e-15, 0, 1e-15])
+def test_arredondamento_ignora_ruido_na_ultima_casa(ruido):
+    assert rede.centavos(0.1825 + ruido) == rede.centavos(0.1825)
+
+
 def test_desvio_que_empata():
     """R$ 60 de economia, diesel a R$ 6 e 2,5 km por litro: cada km custa R$ 2,40 e o empate é em 25 km."""
     produto, litros, consumo = rede.VEICULOS["caminhão"]

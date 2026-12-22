@@ -38,7 +38,7 @@ stations in different ways. Sums are now exact decimals, and a test compares one
 
 DuckDB reads the regulator's files. Five checks stop the load if the data is wrong. Every four
 weeks a rule picks stations using only past prices, and the saving is measured only in later
-weeks. Rules were compared on 2023-2024 and confirmed on 2025-2026. There are 56 tests. Of the
+weeks. Rules were compared on 2023-2024 and confirmed on 2025-2026. There are 59 tests. Of the
 169,646 weekly city averages the regulator has published since 2024, 99.9% match within one cent.
 
 ```bash

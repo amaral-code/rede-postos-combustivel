@@ -79,7 +79,8 @@ def intervalo(valores: pd.Series, vezes=2000) -> tuple[float, float]:
 
 
 def centavos(x: float) -> float:
-    return round(float(x) * 100, 1)
+    """O primeiro arredondamento tira o ruído das últimas casas, que muda de um sistema para outro."""
+    return round(round(float(x) * 100, 6), 1)
 
 
 def faixa(valores: pd.Series) -> str:

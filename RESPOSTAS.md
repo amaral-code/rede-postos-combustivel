@@ -42,7 +42,7 @@ Pergunta: quantos postos a pesquisa cobre em cada ano, e com que frequência vol
 
 ## 02 dispersao
 
-Pergunta: quanto o preço varia na mesma cidade e na mesma semana? Por que importa: sem diferença entre postos, não há o que escolher. Técnica: quantis dentro de cada cidade e semana, e a mediana deles por ano.
+Pergunta: quanto o preço varia na mesma cidade e na mesma semana? Por que importa: sem diferença entre postos, não há o que escolher. Técnica: quantis dentro de cada cidade e semana, e a mediana deles por ano. O arredondamento em duas etapas evita que 17,5 vire 17 num sistema e 18 em outro.
 
 [SQL](consultas/02_dispersao.sql)
 
@@ -55,7 +55,7 @@ Pergunta: quanto o preço varia na mesma cidade e na mesma semana? Por que impor
 | 2024 | ETANOL | 11.872 | 44 | 15 | 11,0 |
 | 2024 | GASOLINA | 16.090 | 40 | 11 | 6,7 |
 | 2025 | DIESEL S10 | 7691 | 61 | 21 | 10,1 |
-| 2025 | ETANOL | 10.393 | 48 | 17 | 10,9 |
+| 2025 | ETANOL | 10.393 | 48 | 18 | 10,9 |
 | 2025 | GASOLINA | 14.451 | 40 | 12 | 6,3 |
 | 2026 | DIESEL S10 | 7613 | 70 | 23 | 10,3 |
 | 2026 | ETANOL | 10.333 | 52 | 20 | 12,1 |
