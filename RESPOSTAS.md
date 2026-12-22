@@ -302,6 +302,14 @@ Pergunta: até quantos quilômetros a mais compensa rodar para usar a rede? Prem
 | caminhão | DIESEL S10 | 20,1 | 3,0 | 60,4 | 22,6 | 20,7 | 24,7 |
 | carro a gasolina | GASOLINA | 15,4 | 2,4 | 6,1 | 9,6 | 8,7 | 10,7 |
 
+E se o posto barato for longe? A mesma escolha, feita e medida só entre postos com os três primeiros números do CEP iguais, em cidades com duas ou mais regiões avaliadas. Centavos por litro em 2025 e 2026; o intervalo é o da mesma região:
+
+| combustível | cidades | regiões | na cidade toda | na mesma região | intervalo de 95% |
+|---|---|---|---|---|---|
+| DIESEL S10 | 11 | 44 | 22,2 | 20,3 | 15,4 a 25,4 |
+| ETANOL | 21 | 98 | 13,9 | 11,8 | 8,7 a 15,2 |
+| GASOLINA | 25 | 113 | 14,2 | 12,8 | 9,6 a 16,0 |
+
 ## 16 por onde começar
 
 Pergunta: dá para saber antes em que cidades a lista rende mais? As cidades são separadas em quatro grupos pelo desconto que a lista mostrava no dia; os centavos são os das 13 semanas seguintes, em 2025 e 2026.

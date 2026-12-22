@@ -98,6 +98,9 @@ def gerar(amostra: bool) -> str:
         "## 15 valor e desvio\n\nPergunta: até quantos quilômetros a mais compensa rodar para usar a rede? Premissas: o caminhão "
         "abastece 300 litros e faz 2,5 km por litro; o carro, 40 litros e 10 km por litro. Conta só o combustível, ida e volta. "
         "O intervalo sorteia cidades, com o preço e as premissas fixos." + codigo + de_pandas(rede.valor(con))
+        + "\n\nE se o posto barato for longe? A mesma escolha, feita e medida só entre postos com os três primeiros números do CEP "
+        "iguais, em cidades com duas ou mais regiões avaliadas. Centavos por litro em 2025 e 2026; o intervalo é o da mesma região:\n\n"
+        + de_pandas(rede.mesma_regiao(con))
     )
     partes.append(
         "## 16 por onde começar\n\nPergunta: dá para saber antes em que cidades a lista rende mais? As cidades são separadas em "
